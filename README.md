@@ -9,8 +9,19 @@ The metric being used is called disorder metric which quantifies how far an inpu
 
 ### Simple: Selection Sort
 
-In this project, selection sort with special case of three elements are selected. The way it works is as followed:  
+In this project, selection sort with special case of three elements are selected.
+The overview is as followed:
+
 Assuming inputs are valid integers, if there are three or more integers, the classic insertion sort is used and all sorted numbers will be pushed to stack b until there are 3 integers remained, then a specific strategy for sorting exactly three numbers will be used.
+
+The detailed explanation is as followed:
+
+1. Locate the smallest number in stack a.
+2. Bring the smallest number in stack a to top of it.
+3. Push the smallest number in stack at the top to stack b.
+4. Repeat 1. to 3. until there are three numbers.
+5. Use specific and hard-coded algorithm to efficiently sort exactly the remaining three numbers.
+6. Push all numbers from stack b back to stack a until stack b is empty.
 
 ### Medium: Chunk Sort [wip]
 
