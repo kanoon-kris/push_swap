@@ -2,28 +2,36 @@
 
 # push_swap
 
-## Description
+## Description [wip]
 `push_swap` is a program sorting a stack with 11 operations by using four strategies.
 
-The metric being used is called disorder metric which quantifies how far an input stack is from being completely sorted in ascending order. To put it in simpler terms, imagine all possible pairs of distinct numbers in the stack. The order does matters, here. If there is any pairs whose bigger number precedes the lesser one, it will be counted as a mistake.[wip] 
+The metric being used is called disorder metric which quantifies how far an input stack is from being completely sorted in ascending order. To put it in simpler terms, imagine all possible pairs of distinct numbers in the stack. The order does matters, here. If there is any pairs whose bigger number precedes the lesser one, it will be counted as a `mistake`. Dividing all `mistake` with `total_pairs` will gain the the value of `disorder` used for adaptive strategy.
 
-Simple selection sort...
-Medium chunk sort...
-Complex radix sort...
-Adaptive mode...
+### Simple: Selection Sort [wip]
+
+In this project, selection sort with special case of three elements are selected. The way it works is as followed:  
+Assuming inputs are valid integers, if there are three or more integers, 
+
+### Medium: Chunk Sort [wip]
+
+### Complex: Radix Sort [wip]
+
+### Adaptive Strategy
 
 ## Instruction
 ### compilaiton
 Clone this project and `make` to build the executable.
 
-`make clean` to remove object files.
+ - `make clean` to remove object files and dependency files.
 
-`make fclean` to remove both object files and the executable.
-
-`make re` to remove both object files and the executable, then re-build it again.
+- `make fclean` to remove both object files, dependency files,  and the executable.
+ 
+- `make re` to remove both object files, dependency files, and the executable, then re-build it again.
 
 ### execution
- Run `./push_swap [--bench] [--simple | --medium | --complex | --adaptive] INTEGER...` to display `push_swap` operations sorting the sequence to `stdout`.
+Run  
+```./push_swap [--bench] [--simple | --medium | --complex | --adaptive] INTEGER...```  
+to display `push_swap` operations sorting the sequence to `stdout`.
 
 Example:
 

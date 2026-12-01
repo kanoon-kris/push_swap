@@ -6,7 +6,7 @@
 /*   By: kboonkos <kboonkos@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 19:55:49 by kboonkos          #+#    #+#             */
-/*   Updated: 2026/11/11 00:08:23 by kboonkos         ###   ########.fr       */
+/*   Updated: 2026/12/01 21:02:48 by kboonkos         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ long long *total_pair)
 }
 
 // Disorder is computed in (`long long`) integers. The intermediate value,
-// (10000m) cannot overflow for any input a command line can carry.
+// (10000 * mistake) cannot overflow for any input a command line can carry.
 // The limit is about 43 million elements.
 void	compute_disorder(t_context *ctx)
 {
