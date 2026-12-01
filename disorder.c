@@ -6,7 +6,7 @@
 /*   By: kboonkos <kboonkos@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 19:55:49 by kboonkos          #+#    #+#             */
-/*   Updated: 2026/12/01 21:02:48 by kboonkos         ###   ########.fr       */
+/*   Updated: 2026/12/02 00:13:47 by kboonkos         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,7 @@ long long *total_pair)
 // Disorder is computed in (`long long`) integers. The intermediate value,
 // (10000 * mistake) cannot overflow for any input a command line can carry.
 // The limit is about 43 million elements.
+// The limit is determined by `ARG_MAX` which can be accessed with `$ getconf ARG_MAX`. The output is 2097152 bytes on default. Dividing the number by the size of `INT`, that is roughly 524,288 integers. To calculate possible maximum `mistake`, it is treated as unordered pairs without self-pairing, the formula is {n(n-1)/2}. It follows that (524,288)(524,287)(0.5) = 137,438,691,328. So, (10000 * mistake) => (10000 * 137,438,691,328) = 1,374,386,913,280,000. The (`long long`) type can hold for 2^64 = 18,446,744,073,709,551,616. This guarantees that the computation will not crash!
 void	compute_disorder(t_context *ctx)
 {
 	long long	mistake;

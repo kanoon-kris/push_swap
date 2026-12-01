@@ -7,10 +7,10 @@
 
 The metric being used is called disorder metric which quantifies how far an input stack is from being completely sorted in ascending order. To put it in simpler terms, imagine all possible pairs of distinct numbers in the stack. The order does matters, here. If there is any pairs whose bigger number precedes the lesser one, it will be counted as a `mistake`. Dividing all `mistake` with `total_pairs` will gain the the value of `disorder` used for adaptive strategy.
 
-### Simple: Selection Sort [wip]
+### Simple: Selection Sort
 
 In this project, selection sort with special case of three elements are selected. The way it works is as followed:  
-Assuming inputs are valid integers, if there are three or more integers, 
+Assuming inputs are valid integers, if there are three or more integers, the classic insertion sort is used and all sorted numbers will be pushed to stack b until there are 3 integers remained, then a specific strategy for sorting exactly three numbers will be used.
 
 ### Medium: Chunk Sort [wip]
 
@@ -71,7 +71,9 @@ Given the invalid input, `Error` will be displayed.
 
 Given no inputs, the executable will return the command prompt.
 
-## Resources
-### how AI was used
+## Resources [wip]
 
-## Technical Choices
+- Google search engine
+- Wisdom from peers at 42 Bangkok
+
+## Technical Choices [wip]
