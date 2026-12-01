@@ -41,7 +41,9 @@ Clone this project and `make` to build the executable.
 
 ### execution
 Run  
-```./push_swap [--bench] [--simple | --medium | --complex | --adaptive] INTEGER...```  
+```
+./push_swap [--bench] [--simple | --medium | --complex | --adaptive] INTEGER...
+```  
 to display `push_swap` operations sorting the sequence to `stdout`.
 
 Example:
@@ -89,6 +91,6 @@ Given no inputs, the executable will return the command prompt.
 - Google search engine
 - Linux man page
 
-### AI Usage
+### AI Usage [wip]
 
 ## Technical Choices [wip]
