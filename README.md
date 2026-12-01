@@ -22,7 +22,7 @@ Assuming inputs are valid integers, if there are three or more integers, the cla
 ### compilaiton
 Clone this project and `make` to build the executable.
 
- - `make clean` to remove object files and dependency files.
+ - `make clean` to remove object files (`.o`) and dependency files (`.d`).
 
 - `make fclean` to remove both object files, dependency files,  and the executable.
  
@@ -73,7 +73,11 @@ Given no inputs, the executable will return the command prompt.
 
 ## Resources [wip]
 
+### Articles & Documents
+
 - Google search engine
-- Wisdom from peers at 42 Bangkok
+- Linux man page
+
+### AI Usage
 
 ## Technical Choices [wip]
