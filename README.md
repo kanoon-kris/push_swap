@@ -30,7 +30,7 @@ The detailed explanation is as followed:
 ### Adaptive Strategy
 
 ## Instruction
-### compilaiton
+### Compilaiton
 Clone this project and `make` to build the executable.
 
  - `make clean` to remove object files (`.o`) and dependency files (`.d`).
@@ -39,7 +39,7 @@ Clone this project and `make` to build the executable.
  
 - `make re` to remove both object files, dependency files, and the executable, then re-build it again.
 
-### execution
+### Execution
 Run  
 ```
 ./push_swap [--bench] [--simple | --medium | --complex | --adaptive] INTEGER...
@@ -56,7 +56,7 @@ Example:
 
 There are five optional flags: a benchmark flag and other four strategy flags.
 
-Benchmark flag:
+The followings are description and outputs of benchmark flag:
 
  - `--bench` to display benchmark with disorder metric, and frequency of operations to `stderr`. See below,
 ```
@@ -66,7 +66,7 @@ Benchmark flag:
 [bench] sa:  0  sb:  0  ss:  0  pa:  500  pb:  500
 [bench] ra:  4983  rb:  1008  rr:  0  rra:  0  rrb:  972  rrr:  0
 ```
-Strategy flag:
+The followings are available strategy flags:
  - `--simple` to force the program to deploy selection sort (n^2)
  - `--medium` to force the program to deploy chunk sort (n sqrt(n))
  - `--complex` to force the program to deploy radix sort (n log(n))
