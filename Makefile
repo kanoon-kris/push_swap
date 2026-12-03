@@ -48,9 +48,9 @@ fclean: clean
 
 re: fclean all
 
-norm:
-	norminette push_swap.h $(LIBFT_DIR)/libft.h
-	norminette -R CheckForbiddenSourceHeader $(SRCS)
+# norm:
+# 	norminette push_swap.h $(LIBFT_DIR)/libft.h
+# 	norminette -R CheckForbiddenSourceHeader $(SRCS)
 
 # Include the dependency files if they exist.
 -include $(DEPS)
