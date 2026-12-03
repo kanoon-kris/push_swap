@@ -1,8 +1,8 @@
-*This project has been created as part of the 42 curriculum by kboonkos, pmansak.
+*This project has been created as part of the 42 curriculum by kboonkos, pmansak.*
 
 # push_swap
 
-## Description [wip]
+## Description
 `push_swap` is a program sorting a stack with 11 operations by using four strategies.
 
 The metric being used is called disorder metric which quantifies how far an input stack is from being completely sorted in ascending order. To put it in simpler terms, imagine all possible pairs of distinct numbers in the stack. The order does matters, here. If there is any pairs whose bigger number precedes the lesser one, it will be counted as a `mistake`. Dividing all `mistake` with `total_pairs` will gain the the value of `disorder` used for adaptive strategy.
@@ -23,15 +23,25 @@ The detailed explanation is as followed:
 5. Use specific and hard-coded algorithm to efficiently sort exactly the remaining three numbers.
 6. Push all numbers from stack b back to stack a until stack b is empty.
 
-### Medium: Square Root Chunk Sort Adaptation (n sqrt (n)) [wip]
+### Medium: Square Root Chunk Sort Adaptation (n sqrt (n))
 
-### Complex: Radix Sort Adaptation (n log n) [wip]
+Given n inputs, divide all inputs into roughly sqrt(n) chunks. Each chunk contains roughly sqrt(n) elements. After inputs are normalized, we get the scope of indices for each chunk. Start to process from chunk zeroth. Locate and push all elements of that chunk to stack b. Sort stack b. Repeat until all chunks are processed. Then push to stack a until stack b is empty.
+
+### Complex: Radix Sort Adaptation (n log n)
 
 This algorithm is adapted from the more generic algorithm called Bucket Sort. The constraint of this project render the number of possible buckets to onl two. Binary number system is chosen as to represent two stack.
 
 Firstly, the indices need to be normalized, meaning all all values, assuming valid integers, are assigned with new indices by how many numbers less than the number. For example, let A be an array consisting of {-1, 20, 400}. In this case, -1 is assigned as 0 because there is no numbers greater than it. 20 will be assigned as 1 as there is one number less than it. 400 is assigned as 2, accordingly. Secondly, biwise pass will be performed starting from the least significant digit (LSD). Since there are only two stacks we can use, binary numbers are chosen to represent them, adapting bucket sort to push_swap context. If the bit is zero, push it to b; otherwise, rotate a until all members are processed, then push b to a until b is empty. Redo the bitwise pass again from least significat digit until the most signigicat digits.
 
-### Adaptive Strategy [wip]
+### Adaptive Strategy
+
+Calcuate the disorder metric and decide which strategies to deploy based on the values. The threshold is as followed:
+
+Let disorder be noted by D,
+
+If D < 0.2, simple startegy is used.
+If 0.2 <= D and D < 0.5, medium startegy is used.
+If D >= 0.5, complex strategy is used.
 
 ## Instruction
 ### Compilaiton
@@ -103,13 +113,30 @@ To count operations, you could do this:
 ARG="9 8 7 5 4 3 2 1 0"; ./push_swap --complex $ARG | ./checker_linux $ARG
 ```
 
-## Resources [wip]
+## Resources
 
 ### Articles & Documents
 
 - Google search engine
 - Linux man page
 
-### AI Usage [wip]
+### AI Usage
 
-## Technical Choices [wip]
+## AI usage
+
+I used an AI assistant, Claude (Anthropic), throughout this project. This section describes how.
+
+**What the AI did**
+- Explained concepts and answered questions when I asked. These included how to measure disorder as inversions over pairs and why the regime test can be done in integer arithmetic. They also covered the cost of selection, chunk and radix sorting, and why the complexity classes fit the subject's targets.
+- Reviewed code I pasted and pointed out problems. It caught a misspelled function name in `is_flag`, header prototypes that did not match their definitions, an unused `argc` parameter, and `int` return types that should be `bool`. It also found places where memory could leak when an allocation fails midway through building the stack, and it flagged Norm violations.
+- Suggested the approach of reading the flags first, then counting tokens, then filling a buffer, and supporting quoted lists such as `"3 2 1"`. 
+- Wrote a test script and an allocation-failure harness that it ran in its own sandbox against builds of the code I shared. This covered invalid inputs, duplicates, flag combinations, operation counts, memory leaks and `malloc` failures. I also ran the script on my own machine. Some tests failed and I fixed the bugs they revealed. The script is a development aid and is not part of this repository.
+- Analysed the benchmark numbers, including why a third-party tester that uses the classic thresholds reported failures. It also explained why very small inputs with high disorder get routed to the radix strategy in adaptive mode.
+- Suggested possible improvements to the medium strategy: a larger chunk size and a rotate trick that reduces the cost of fetching elements back from stack B. I chose not to implement them, so the final code does not contain them.
+- Helped with repository problems, such as a `libft` folder that was committed as a gitlink and made a fresh clone fail to build. It also advised on how to structure this README.
+
+**What the AI did not do**
+- It did not run anything on my machine. All results from my machine come from my own runs.
+- It did not decide the project's design for me. I chose the thresholds, the strategies and when to stop optimising.
+
+I reviewed and tested the final code myself.
