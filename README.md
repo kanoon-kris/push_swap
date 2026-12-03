@@ -142,7 +142,7 @@ I used an AI assistant, Claude (Anthropic), throughout this project. This sectio
 I reviewed and tested the final code myself.
 
 <!--
-1. Refactor array workaround things. Parsing all flags and arguments in one round is better and easier from hearsay from 42 peers.
+1. Refactor array workaround things. Parsing all flags and arguments in one round is better and easier from hearsay from 42 peers. It also makes the program to accept position-independent flags.
 2. No need to store push_swap operations since it can be simultaneuously displayed
 3. (long long) should be avoided making code defensive.
 4. Rewrite the calculation logic for mistake and total_pairs.
