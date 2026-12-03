@@ -6,7 +6,7 @@
 #    By: kboonkos <kboonkos@student.42bangkok.com>  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/10/23 15:40:51 by kboonkos          #+#    #+#              #
-#    Updated: 2026/11/30 19:34:55 by kboonkos         ###   ########.fr        #
+#    Updated: 2026/12/04 03:22:20 by kboonkos         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -35,8 +35,6 @@ $(NAME): $(OBJS) $(LIBFT)
 $(LIBFT):
 	$(MAKE) -C $(LIBFT_DIR)
 
-FORCE:
-
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
@@ -52,7 +50,7 @@ re: fclean all
 
 norm:
 	norminette push_swap.h $(LIBFT_DIR)/libft.h
-	norminette -R CheckForbiddenSourceHeader $(SRC)
+	norminette -R CheckForbiddenSourceHeader $(SRCS)
 
 # Include the dependency files if they exist.
 -include $(DEPS)
