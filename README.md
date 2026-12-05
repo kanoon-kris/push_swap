@@ -42,7 +42,7 @@ The detailed explanation is as followed:
 5. Use specific and hard-coded algorithm to efficiently sort exactly the remaining three numbers.
 6. Push all numbers from stack b back to stack a until stack b is empty.
 
-### Medium: Square Root Chunk Sort Adaptation (n sqrt (n))
+### Medium: Square Root Chunk Sort Adaptation (n√n)
 
 Given n inputs, divide all inputs into roughly sqrt(n) chunks. Each chunk contains roughly sqrt(n) elements. After inputs are normalized, we get the scope of indices for each chunk. Start to process from chunk zeroth. Locate and push all elements of that chunk to stack b. Sort stack b. Repeat until all chunks are processed. Then push to stack a until stack b is empty.
 
