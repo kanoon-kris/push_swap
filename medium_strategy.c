@@ -6,7 +6,7 @@
 /*   By: kboonkos <kboonkos@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 00:33:07 by kboonkos          #+#    #+#             */
-/*   Updated: 2026/12/06 03:51:48 by kboonkos         ###   ########.fr       */
+/*   Updated: 2026/12/06 04:11:36 by kboonkos         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,11 +100,6 @@ static void	push_all_b(t_context *ctx, int k, int size_a)
 	}
 }
 
-static bool sort_three_helper(t_context *ctx)
-{
-	sort_three(ctx);
-	return (true);
-}
 // Actually, the edge case computation is unneccessary since there is a guard
 // in push_chunk_to_b(), (!is_empty(ctx->a).
 bool	medium_sort(t_context *ctx)
@@ -118,7 +113,7 @@ bool	medium_sort(t_context *ctx)
 	if (ctx->mistake == 0)
 		return (true);
 	size_a = ft_lstsize(ctx->a);
-	if ((size_a <= 3) && (sort_three_helper(ctx)))
+	if ((size_a <= 5) && (simple_sort(ctx)))
 		return (true);
 	k = 1;
 	while ((k * k) < size_a)
