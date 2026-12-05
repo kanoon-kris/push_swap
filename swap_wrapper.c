@@ -6,7 +6,7 @@
 /*   By: kboonkos <kboonkos@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 18:54:04 by kboonkos          #+#    #+#             */
-/*   Updated: 2026/11/08 20:35:11 by kboonkos         ###   ########.fr       */
+/*   Updated: 2026/12/06 03:18:53 by kboonkos         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,21 +28,21 @@ void	sb(t_context *ctx)
 	if ((ctx) && (swap(&ctx->b)))
 		record(ctx, SB);
 }
-
-void	ss(t_context *ctx)
-{
-	bool	is_a_swapped;
-	bool	is_b_swapped;
-
-	if (ctx)
-	{
-		is_a_swapped = swap(&ctx->a);
-		is_b_swapped = swap(&ctx->b);
-		if ((is_a_swapped) && (is_b_swapped))
-			record(ctx, SS);
-		else if (is_a_swapped)
-			record(ctx, SA);
-		else if (is_b_swapped)
-			record(ctx, SB);
-	}
-}
+//
+//void	ss(t_context *ctx)
+//{
+//	bool	is_a_swapped;
+//	bool	is_b_swapped;
+//
+//	if (ctx)
+//	{
+//		is_a_swapped = swap(&ctx->a);
+//		is_b_swapped = swap(&ctx->b);
+//		if ((is_a_swapped) && (is_b_swapped))
+//			record(ctx, SS);
+//		else if (is_a_swapped)
+//			record(ctx, SA);
+//		else if (is_b_swapped)
+//			record(ctx, SB);
+//	}
+//}

@@ -160,25 +160,30 @@ I used an AI assistant, Claude (Anthropic), throughout this project. This sectio
 
 I reviewed and tested the final code myself.
 
-<!--
-1. Refactor array workaround things. Parsing all flags and arguments in one round is better and easier from hearsay from 42 peers. It also makes the program to accept position-independent flags.
-2. No need to store push_swap operations since it can be simultaneuously displayed
-3. (long long) should be avoided making code defensive.
-4. Rewrite the calculation logic for mistake and total_pairs.
-	4.1 Use (double) instead of (long long).
-	4.2 Simultaneously calculate mistakes while node adding travesal.
-	4.3 No need to keep (total_pair) since it can be mathematically calculated by {n(n-1)/2}.
-5. Edge case: Optimize the edge case for each algorithm regime, especially, the simple one. Does there exist correctness of passing even in edge case for all regime?
-6. Try your best to keep the code best practice.
-[x]7. Makefile: the flags (-MMD -MP) are only useful in case of multiple header files are present.
-8. Do not re-type (string) by hands because human errors are real.
-9. Utilize the look-up table to its fullest.
-[0]10. Use (NULL) to indicate failures as much as possible.
-//i tried on easy spot
-11. Do not use this shit `return (func1(...), func2(...), ..., 0)`. It's inappropriate leaving evaluation vulnerable.
-12. Failed live-coding.
-[x]13. Unused functions. del peek, print_paylaod, get_value
-//note ss rr rrr is deadcode too if no in subject -_-
-14. Unmatched mathematical symbols for output of (--bench), specifically, (sqrt, italic character, exponent).
-15. Unused 'value' attribute in payload.
--->
+# Contribution
+
+**kboonkos**:
+- bench.c
+- complex_strategy.c
+- disorder.c
+- log_printer.c
+- medium_strategy.c
+- parser02.c
+- parser03.c
+- payload_utility.c
+- push_swap_helper.c
+- push_swap.c
+- push_wrapper.c
+- record.c
+- reverse_rotate_wrapper.c
+- rotate_wrapper.c
+- simple_strategy.c
+- sort_three.c
+- stack_utility.c
+- swap_wrapper.c
+
+**pmansak**:
+- cleanup.c
+- ft_strcmp.c
+- parser.c
+- count_tokens.c
