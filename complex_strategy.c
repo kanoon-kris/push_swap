@@ -6,7 +6,7 @@
 /*   By: kboonkos <kboonkos@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 00:04:08 by kboonkos          #+#    #+#             */
-/*   Updated: 2026/11/17 01:04:28 by kboonkos         ###   ########.fr       */
+/*   Updated: 2026/12/06 03:42:27 by kboonkos         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,11 @@ bool	complex_sort(t_context *ctx)
 	if (ctx->mistake == 0)
 		return (true);
 	size = ft_lstsize(ctx->a);
+	if (size <= 3)
+	{
+		sort_three(ctx);
+		return (true);
+	}
 	max_bit = calculate_max_bit(size);
 	bit_position = 0;
 	while (bit_position < max_bit)
