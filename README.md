@@ -6,6 +6,24 @@
 `push_swap` is a program sorting a stack with 11 operations by using four strategies.
 
 The metric being used is called disorder metric which quantifies how far an input stack is from being completely sorted in ascending order. To put it in simpler terms, imagine all possible pairs of distinct numbers in the stack. The order does matters, here. If there is any pairs whose bigger number precedes the lesser one, it will be counted as a `mistake`. Dividing all `mistake` with `total_pairs` will gain the the value of `disorder` used for adaptive strategy.
+## stop asking me why `long` is not the "answer"
+
+ขนาดขึ้นกับ platform:
+
+| platform | `int` | `long` | `long long` |
+| --- | --- | --- | --- |
+| Linux x86-64 (เครื่อง 42, LP64) | 4 | **8** | 8 |
+| Windows x86-64 (เครื่องนี้, LLP64) | 4 | **4** | 8 |
+
+proof with real binary:
+
+2147483647   → exit 0, ไม่มี output
+2147483648   → exit 1, "Error"
+-2147483648  → exit 0
+-2147483649  → exit 1, "Error"
+99999999999999999999 → exit 1, "Error"   (20 หลัก ไม่ crash)
++ / -        → exit 1, "Error"
+1a           → exit 1, "Error"
 
 ### Simple: Selection Sort Adaptation (n^2)
 

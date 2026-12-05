@@ -6,7 +6,7 @@
 /*   By: pmansak <pmansak@student.42bangkok.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 15:56:02 by pmansak           #+#    #+#             */
-/*   Updated: 2026/11/18 21:05:23 by kboonkos         ###   ########.fr       */
+/*   Updated: 2026/12/05 23:10:36 by pmansak          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,9 @@ bool	parse_flags(char **argv, t_flag *flag)
  *	*out: pointer to integer.
  *  Return:
  * 	bool: bool indicating if string `s` is a valid input.
- *
+** 	why: long long because "-2147483648" needs the magnitude 2147483648,
+**      which is INT_MAX + 1 and does not fit in int; the value never
+**      exceeds 21474836489 while parsing, far below LLONG_MAX.
  *  Note that (long long) guaruntees 64 bits most systems.
  */
 bool	parse_int(const char *s, int *out)
