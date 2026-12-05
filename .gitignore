@@ -1,0 +1,5 @@
+*.o
+*.d
+*.exe
+push_swap
+libft/libft.a

@@ -66,10 +66,10 @@ t_list	*create_node(int value, int rank)
 // A rank is how many numbers smaller than another number.
 bool	initialize_stack(t_list **lst, int count, int *num_buf)
 {
-	int			i;
-	int			j;
-	int			rank;
-	t_list		*node;
+	int		i;
+	int		j;
+	int		rank;
+	t_list	*node;
 
 	i = 0;
 	while (i < count)

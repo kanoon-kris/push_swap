@@ -19,11 +19,6 @@ int	get_rank(t_list *lst)
 	return (((t_payload *)lst->content)->rank);
 }
 
-int	get_value(t_list *lst)
-{
-	return (((t_payload *)lst->content)->value);
-}
-
 /**
  * Turn parsed integer value into a custom payload for (void *) content.
  * 
@@ -43,16 +38,4 @@ t_payload	*parse_payload(int value, int rank)
 	payload->value = value;
 	payload->rank = rank;
 	return (payload);
-}
-
-void	print_payload(void *content)
-{
-	t_payload	*payload;
-
-	payload = (t_payload *) content;
-	ft_putstr_fd("value:\t", 1);
-	ft_putnbr_fd(payload->value, 1);
-	ft_putstr_fd("\trank:\t", 1);
-	ft_putnbr_fd(payload->rank, 1);
-	ft_putendl_fd("", 1);
 }

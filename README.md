@@ -151,12 +151,14 @@ I reviewed and tested the final code myself.
 	4.3 No need to keep (total_pair) since it can be mathematically calculated by {n(n-1)/2}.
 5. Edge case: Optimize the edge case for each algorithm regime, especially, the simple one. Does there exist correctness of passing even in edge case for all regime?
 6. Try your best to keep the code best practice.
-7. Makefile: the flags (-MMD -MP) are only useful in case of multiple header files are present.
+[x]7. Makefile: the flags (-MMD -MP) are only useful in case of multiple header files are present.
 8. Do not re-type (string) by hands because human errors are real.
 9. Utilize the look-up table to its fullest.
-10. Use (NULL) to indicate failures as much as possible.
+[0]10. Use (NULL) to indicate failures as much as possible.
+//i tried on easy spot
 11. Do not use this shit `return (func1(...), func2(...), ..., 0)`. It's inappropriate leaving evaluation vulnerable.
 12. Failed live-coding.
-13. Unused functions.
+[x]13. Unused functions. del peek, print_paylaod, get_value
+//note ss rr rrr is deadcode too if no in subject -_-
 14. Unmatched mathematical symbols for output of (--bench), specifically, (sqrt, italic character, exponent).
 -->

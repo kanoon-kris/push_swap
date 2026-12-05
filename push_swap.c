@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kboonkos <kboonkos@student.42bangkok.com>  +#+  +:+       +#+        */
+/*   By: pmansak <pmansak@student.42bangkok.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/23 15:23:10 by kboonkos          #+#    #+#             */
-/*   Updated: 2026/12/01 23:52:14 by kboonkos         ###   ########.fr       */
+/*   Updated: 2026/12/05 17:53:52 by pmansak          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,6 +69,13 @@ static bool	process_input(char **argv, t_context *ctx)
 	return (free(num_buf), true);
 }
 
+static int	report_error(t_context *ctx)
+{
+	ft_putendl_fd(ERROR, 2);
+	context_clear(ctx);
+	return (1);
+}
+
 int	main(int argc, char **argv)
 {
 	t_context	ctx;
@@ -77,10 +84,10 @@ int	main(int argc, char **argv)
 		return (0);
 	ft_bzero(&ctx, sizeof(t_context));
 	if (!process_input(argv, &ctx))
-		return (ft_putendl_fd("Error", 2), 1);
+		return (report_error(&ctx));
 	compute_disorder(&ctx);
-	if (!select_strategy(&ctx) || (!run_strategy(&ctx)) || ctx.is_failed)
-		return (ft_putendl_fd("Error", 2), context_clear(&ctx), 1);
+	if (!select_strategy(&ctx) || !run_strategy(&ctx) || ctx.is_failed)
+		return (report_error(&ctx));
 	print_log(ctx.op_log);
 	if (ctx.flags.bench)
 		print_bench(&ctx);

@@ -6,16 +6,14 @@
 #    By: kboonkos <kboonkos@student.42bangkok.com>  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/10/23 15:40:51 by kboonkos          #+#    #+#              #
-#    Updated: 2026/12/04 03:22:20 by kboonkos         ###   ########.fr        #
+#    Updated: 2026/12/04 23:31:21 by kboonkos         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = push_swap
 CC = cc
-CFLAGS = -Wall -Wextra -Werror \
-	-MMD -MP # Automatically generate dependency files (.d) for headers
+CFLAGS = -Wall -Wextra -Werror
 INCLUDE = -I. -Ilibft
-CFLAGS += $(INCLUDE)
 LIBFT_DIR = libft
 LIBFT = $(LIBFT_DIR)/libft.a
 
@@ -25,12 +23,11 @@ SRCS = push_swap.c parser.c parser02.c payload_utility.c ft_strcmp.c \
 	push_swap_helper.c stack_utility.c simple_strategy.c medium_strategy.c \
 	complex_strategy.c count_tokens.c parser03.c
 OBJS = $(SRCS:.c=.o)
-DEPS = $(OBJS:.o=.d)
 
 all: $(NAME)
 
 $(NAME): $(OBJS) $(LIBFT)
-	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
+	$(CC) $(CFLAGS) $(INCLUDE) $(OBJS) $(LIBFT) -o $(NAME)
 
 $(LIBFT):
 	$(MAKE) -C $(LIBFT_DIR)
@@ -40,7 +37,7 @@ $(LIBFT):
 
 clean:
 	$(MAKE) -C $(LIBFT_DIR) clean
-	rm -f $(OBJS) $(DEPS)
+	rm -f $(OBJS)
 
 fclean: clean
 	$(MAKE) -C $(LIBFT_DIR) fclean
@@ -48,10 +45,4 @@ fclean: clean
 
 re: fclean all
 
-# norm:
-# 	norminette push_swap.h $(LIBFT_DIR)/libft.h
-# 	norminette -R CheckForbiddenSourceHeader $(SRCS)
-
-# Include the dependency files if they exist.
--include $(DEPS)
 .PHONY: all clean fclean re norm
