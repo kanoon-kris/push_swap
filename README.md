@@ -26,7 +26,7 @@ proof with real binary:
 + / -        → exit 1, "Error"
 1a           → exit 1, "Error"
 
-### Simple: Selection Sort Adaptation (n^2)
+### Simple: Selection Sort Adaptation (n²)
 
 In this project, selection sort with special case of three elements are selected.
 The overview is as followed:
