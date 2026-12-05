@@ -23,8 +23,8 @@ t_strategy resolved_strategy)
 {
 	const char	*strategy_table[STRATEGY_COUNT] = {"Unset", "Simple", "Medium",
 		"Complex", "Adaptive"};
-	const char	*complexity_table[STRATEGY_COUNT] = {"Unset", "n^2",
-		"n sqrt(n)", "n log n", "UNUSED SLOT"};
+	const char	*complexity_table[STRATEGY_COUNT] = {"Unset", "n²",
+		"n√n", "n log n", "UNUSED SLOT"};
 
 	if ((requested >= STRATEGY_COUNT) || (resolved_strategy >= ADAPTIVE))
 	{
