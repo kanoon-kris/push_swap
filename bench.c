@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bench.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kboonkos <kboonkos@student.42bangkok.com>  +#+  +:+       +#+        */
+/*   By: pmansak <pmansak@student.42bangkok.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 23:07:57 by kboonkos          #+#    #+#             */
-/*   Updated: 2026/11/11 00:42:04 by kboonkos         ###   ########.fr       */
+/*   Updated: 2026/12/05 17:53:05 by pmansak          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,10 +89,10 @@ static void	print_ops(t_context *ctx)
 	ft_putendl_fd("", 2);
 }
 
-bool	print_bench(t_context *ctx)
+void	print_bench(t_context *ctx)
 {
 	if (!ctx)
-		return (false);
+		return ;
 	ft_putstr_fd("[bench] disorder:  ", 2);
 	print_disorder(ctx->disorder);
 	ft_putendl_fd("", 2);
@@ -103,5 +103,4 @@ bool	print_bench(t_context *ctx)
 	ft_putnbr_fd(ctx->total_ops, 2);
 	ft_putendl_fd("", 2);
 	print_ops(ctx);
-	return (true);
 }

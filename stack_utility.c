@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   stack_utility.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kboonkos <kboonkos@student.42bangkok.com>  +#+  +:+       +#+        */
+/*   By: pmansak <pmansak@student.42bangkok.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/23 17:57:57 by kboonkos          #+#    #+#             */
-/*   Updated: 2026/11/11 01:26:37 by kboonkos         ###   ########.fr       */
+/*   Updated: 2026/12/05 17:29:28 by pmansak          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,12 +33,6 @@ t_list	*pop(t_list **lst)
 	*lst = (*lst)->next;
 	top->next = NULL;
 	return (top);
-}
-
-// The parameter is unguarded.
-int	peek(t_list *lst)
-{
-	return (((t_payload *)(lst->content))->value);
 }
 
 // To check if a given lst is empty.

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kboonkos <kboonkos@student.42bangkok.com>  +#+  +:+       +#+        */
+/*   By: pmansak <pmansak@student.42bangkok.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/23 15:16:33 by kboonkos          #+#    #+#             */
-/*   Updated: 2026/11/18 21:51:37 by kboonkos         ###   ########.fr       */
+/*   Updated: 2026/12/05 18:12:30 by pmansak          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 # include <stdbool.h>
 # include "libft/libft.h"
 
+# define ERROR "Error"
 // For state control, the first zero, UNSET, is used to distinguish between
 // a flag being unset and set.
 typedef enum e_strategy
@@ -76,7 +77,6 @@ typedef struct s_payload
 // stack_utility.c
 void		push(t_list **lst, t_list *new);
 t_list		*pop(t_list **lst);
-int			peek(t_list *lst);
 bool		is_empty(t_list *lst);
 
 // low-level push_swap helpers for push_swap wrappers
@@ -113,8 +113,6 @@ bool		initialize_stack(t_list **lst, int count, int *num_buf);
 
 // payload_utility.c
 t_payload	*parse_payload(int value, int rank);
-void		print_payload(void *content);
-int			get_value(t_list *lst);
 int			get_rank(t_list *lst);
 
 // disorder.c
@@ -131,13 +129,13 @@ bool		record(t_context *ctx, int op);
 
 // bench.c
 bool		op_count(t_context *ctx);
-bool		print_bench(t_context *ctx);
+void		print_bench(t_context *ctx);
 
 // log_printer.c
 void		print_log(t_list *op_log);
 
 // cleanup.c
-bool		context_clear(t_context *ctx);
+void		context_clear(t_context *ctx);
 
 // sort_three.c
 void		sort_three(t_context *ctx);
