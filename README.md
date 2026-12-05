@@ -6,22 +6,23 @@
 `push_swap` is a program sorting a stack with 11 operations by using four strategies.
 
 The metric being used is called disorder metric which quantifies how far an input stack is from being completely sorted in ascending order. To put it in simpler terms, imagine all possible pairs of distinct numbers in the stack. The order does matters, here. If there is any pairs whose bigger number precedes the lesser one, it will be counted as a `mistake`. Dividing all `mistake` with `total_pairs` will gain the the value of `disorder` used for adaptive strategy.
-## stop asking me why `long` is not the "answer"
 
-ขนาดขึ้นกับ platform:
+## Why `long` is not enough
+
+Size depends on platforms:
 
 | platform | `int` | `long` | `long long` |
 | --- | --- | --- | --- |
-| Linux x86-64 (เครื่อง 42, LP64) | 4 | **8** | 8 |
-| Windows x86-64 (เครื่องนี้, LLP64) | 4 | **4** | 8 |
+| Linux x86-64 (42 Campus, LP64) | 4 | **8** | 8 |
+| Windows x86-64 (LLP64) | 4 | **4** | 8 |
 
 proof with real binary:
 
-2147483647   → exit 0, ไม่มี output
+2147483647   → exit 0, no output
 2147483648   → exit 1, "Error"
 -2147483648  → exit 0
 -2147483649  → exit 1, "Error"
-99999999999999999999 → exit 1, "Error"   (20 หลัก ไม่ crash)
+99999999999999999999 → exit 1, "Error"   (20 digits not crashed)
 + / -        → exit 1, "Error"
 1a           → exit 1, "Error"
 
@@ -47,22 +48,22 @@ Given n inputs, divide all inputs into roughly sqrt(n) chunks. Each chunk contai
 
 ### Complex: Radix Sort Adaptation (n log n)
 
-This algorithm is adapted from the more generic algorithm called Bucket Sort. The constraint of this project render the number of possible buckets to onl two. Binary number system is chosen as to represent two stack.
+This algorithm is adapted from the more generic algorithm called Bucket Sort. The constraint of this project render the number of possible buckets to only two. Binary number system is chosen as to represent two stack.
 
-Firstly, the indices need to be normalized, meaning all all values, assuming valid integers, are assigned with new indices by how many numbers less than the number. For example, let A be an array consisting of {-1, 20, 400}. In this case, -1 is assigned as 0 because there is no numbers greater than it. 20 will be assigned as 1 as there is one number less than it. 400 is assigned as 2, accordingly. Secondly, biwise pass will be performed starting from the least significant digit (LSD). Since there are only two stacks we can use, binary numbers are chosen to represent them, adapting bucket sort to push_swap context. If the bit is zero, push it to b; otherwise, rotate a until all members are processed, then push b to a until b is empty. Redo the bitwise pass again from least significat digit until the most signigicat digits.
+Firstly, the indices need to be normalized, meaning all all values, assuming valid integers, are assigned with new indices by how many numbers less than the number. For example, let A be an array consisting of {-1, 20, 400}. In this case, -1 is assigned as 0 because there is no numbers greater than it. 20 will be assigned as 1 as there is one number less than it. 400 is assigned as 2, accordingly. Secondly, bit-wise pass will be performed starting from the least significant digit (LSD). Since there are only two stacks we can use, binary numbers are chosen to represent them, adapting bucket sort to push_swap context. If the bit is zero, push it to b; otherwise, rotate a until all members are processed, then push b to a until b is empty. Redo the bit-wise pass again from least significant digit until the most significant digits.
 
 ### Adaptive Strategy
 
-Calcuate the disorder metric and decide which strategies to deploy based on the values. The threshold is as followed:
+Calculate the disorder metric and decide which strategies to deploy based on the values. The threshold is as followed:
 
 Let disorder be noted by D,
 
-If D < 0.2, simple startegy is used.
-If 0.2 <= D and D < 0.5, medium startegy is used.
+If D < 0.2, simple strategy is used.
+If 0.2 <= D and D < 0.5, medium strategy is used.
 If D >= 0.5, complex strategy is used.
 
 ## Instruction
-### Compilaiton
+### Compilation
 Clone this project and `make` to build the executable.
 
  - `make clean` to remove object files (`.o`) and dependency files (`.d`).
@@ -104,7 +105,7 @@ The followings are available strategy flags:
  - `--complex` to force the program to deploy radix sort (n log(n))
  - `--adaptive` to force the program to select strategy flags based on measured disorder metrics of the initial integer sequence. This is the default if no strategy flags are given.
 
-Examples including strateg flags are as followed:
+Examples including strategy flags are as followed:
 
 ```
 ./push_swap --simple 9 8 7 6 5 4 3 2 1 0
@@ -155,7 +156,7 @@ I used an AI assistant, Claude (Anthropic), throughout this project. This sectio
 
 **What the AI did not do**
 - It did not run anything on my machine. All results from my machine come from my own runs.
-- It did not decide the project's design for me. I chose the thresholds, the strategies and when to stop optimising.
+- It did not decide the project's design for me. I chose the thresholds, the strategies and when to stop optimizing.
 
 I reviewed and tested the final code myself.
 
